@@ -4,30 +4,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Video Generator</title>
 <link rel="stylesheet" href="style.css">
-</head><body><header>
+</head>
+<body><header>
     <div class="logo">AI<span>Video</span>Generator</div>
     <div>WAN 2.2</div>
-</header><main class="container"><h1>Create Videos With AI</h1>
-
-<p class="subtitle">
-    Turn your imagination into realistic AI videos.
-</p>
-
-<section class="card">
-
+</header><main class="container">
+    <h1>Create Videos With AI</h1>
+    <p class="subtitle">Turn your imagination into realistic AI videos.</p><section class="card">
     <label for="prompt">Describe your video</label>
-
-    <textarea id="prompt"
-    placeholder="Describe the video you want to create..."></textarea>
+    <textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
 
     <label for="model">AI Model</label>
-
     <select id="model">
         <option value="wan2.2">Wan 2.2</option>
     </select>
 
     <label for="duration">Video Duration</label>
-
     <select id="duration">
         <option value="5">5 seconds</option>
         <option value="8">8 seconds</option>
@@ -35,38 +27,20 @@
     </select>
 
     <label for="style">Video Style</label>
-
     <select id="style">
         <option>Realistic Cinematic</option>
         <option>Documentary</option>
         <option>Professional Film</option>
     </select>
 
-    <button onclick="generateVideo()">
+    <button id="generateBtn" onclick="generateVideo()">
         Generate Video
     </button>
 
     <div class="preview" id="preview">
         Your generated video will appear here.
     </div>
-
 </section>
 
-</main><footer>
-    AI Video Generator © 2026
-</footer><script>
-function generateVideo() {
-
-    const prompt = document.getElementById("prompt").value;
-    const preview = document.getElementById("preview");
-
-    if (!prompt.trim()) {
-        alert("Please describe your video first.");
-        return;
-    }
-
-    preview.innerHTML =
-    "Your prompt is ready. Wan 2.2 backend connection is coming soon!";
-}
-</script></body>
+</main><footer>AI Video Generator © 2026</footer><script src="script.js"></script></body>
 </html>
