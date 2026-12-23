@@ -2,123 +2,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Video Generator</title><style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #090b12;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    padding: 22px;
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid #252938;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #8b5cf6;
-}
-
-.container {
-    max-width: 850px;
-    margin: 55px auto;
-    padding: 20px;
-}
-
-h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
-    text-align: center;
-}
-
-.subtitle {
-    text-align: center;
-    color: #999;
-    margin-bottom: 40px;
-}
-
-.card {
-    background: #151925;
-    padding: 25px;
-    border-radius: 16px;
-    border: 1px solid #292f40;
-}
-
-label {
-    display: block;
-    margin: 20px 0 10px;
-    font-weight: bold;
-}
-
-textarea, select {
-    width: 100%;
-    padding: 15px;
-    background: #0c101b;
-    border: 1px solid #343b50;
-    color: white;
-    border-radius: 10px;
-    font-size: 15px;
-}
-
-textarea {
-    height: 130px;
-    resize: vertical;
-}
-
-button {
-    width: 100%;
-    padding: 16px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 10px;
-    background: #8054ed;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #6d42d4;
-}
-
-.preview {
-    margin-top: 30px;
-    padding: 30px;
-    background: #0c101b;
-    border: 1px dashed #444b60;
-    border-radius: 12px;
-    text-align: center;
-    color: #999;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #777;
-}
-</style></head><body><header>
+<title>AI Video Generator</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header>
     <div class="logo">AI<span>Video</span>Generator</div>
     <div>WAN 2.2</div>
-</header><div class="container"><h1>Create Videos With AI</h1>
+</header><main class="container"><h1>Create Videos With AI</h1>
 
 <p class="subtitle">
     Turn your imagination into realistic AI videos.
 </p>
 
-<div class="card">
+<section class="card">
 
     <label for="prompt">Describe your video</label>
 
@@ -128,15 +23,15 @@ footer {
     <label for="model">AI Model</label>
 
     <select id="model">
-        <option>Wan 2.2</option>
+        <option value="wan2.2">Wan 2.2</option>
     </select>
 
     <label for="duration">Video Duration</label>
 
     <select id="duration">
-        <option>5 seconds</option>
-        <option>8 seconds</option>
-        <option>10 seconds</option>
+        <option value="5">5 seconds</option>
+        <option value="8">8 seconds</option>
+        <option value="10">10 seconds</option>
     </select>
 
     <label for="style">Video Style</label>
@@ -155,12 +50,13 @@ footer {
         Your generated video will appear here.
     </div>
 
-</div>
+</section>
 
-</div><footer>
+</main><footer>
     AI Video Generator © 2026
 </footer><script>
 function generateVideo() {
+
     const prompt = document.getElementById("prompt").value;
     const preview = document.getElementById("preview");
 
@@ -170,7 +66,7 @@ function generateVideo() {
     }
 
     preview.innerHTML =
-    "Your prompt is ready! AI video generation will be available after connecting the Wan 2.2 backend.";
+    "Your prompt is ready. Wan 2.2 backend connection is coming soon!";
 }
 </script></body>
 </html>
