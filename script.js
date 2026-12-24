@@ -1,15 +1,30 @@
 async function generateVideo() {
-    const prompt = document.getElementById("prompt").value;
-    const preview = document.getElementById("preview");
+    const prompt = document.getElementById("prompt").value.trim();
+    const message = document.getElementById("message");
 
-    if (!prompt.trim()) {
-        alert("Please enter a video description.");
+    if (!prompt) {
+        message.textContent = "Please enter a video prompt.";
         return;
     }
 
-    preview.innerHTML = `
-        <p>Preparing your video...</p>
-        <p>Prompt: ${prompt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
-        <p>Wan 2.2 backend integration is not connected yet.</p>
-    `;
+    message.textContent = "Connecting to server...";
+
+    try {
+        const response = await fetch(
+            "https://ai-video-generator-1zb2.onrender.com/generate",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ prompt: prompt })
+            }
+        );
+
+        const data = await response.json();
+
+        message.textContent = data.message || "Request received!";
+    } catch (error) {
+        message.textContent = "Connection failed. Please try again.";
+    }
 }
